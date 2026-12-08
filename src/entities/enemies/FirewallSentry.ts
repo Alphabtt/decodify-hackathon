@@ -25,6 +25,10 @@ export class FirewallSentry extends Enemy {
     this.body.setOffset(4, 8);
     this.body.setImmovable(true);
     this.body.pushable = false;
+    // Immovable bodies are never separated from (also immovable) static tiles,
+    // so with gravity on the sentry fell straight through the floor. It is a
+    // fixed turret: keep it where the level places it.
+    this.body.setAllowGravity(false);
   }
 
   protected tick(time: number, _delta: number): void {
