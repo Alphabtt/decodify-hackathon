@@ -4,6 +4,8 @@
 
 You play as **BIT**, a cyan debugger sprite navigating a 2-world digital system (`Boot Sector` → `The Data Grid`) using a **Data Dash**, **Double Jump**, and **One-Way Drop-Through** to shatter corrupted blocks, outsmart original enemies, collect **Cipher Fragments**, and clear stages for an **S-Rank** — plus an optional **AI Sector Generator & ORACLE** with guaranteed offline procedural fallback.
 
+**▶ Play in your browser:** https://alphabtt.github.io/decodify-hackathon/ *(static build; AI features run in offline-fallback mode there)*
+
 ## Team JnU_Noobs
 
 - Sarkar Sadman Ragib Mugdho
@@ -81,7 +83,15 @@ Touch devices automatically display on-screen **Left**, **Right**, **Drop**, **D
 
 1. **Dynamic `ORACLE` Dialogue & Adaptive Hints (`src/ai/oracle.ts`):** When an OpenAI-compatible `/v1` or `FreeLLMAPI` gateway is running (via `.env.local`), `ORACLE` terminals asynchronously rewrite their dialogue to react to the current stage, theme, and death count, and offer context-aware tips after repeated deaths.
 2. **AI Infinite Sector Generator (`src/ai/sectorGenerator.ts`):** Selecting **Infinite Sector (`G`)** on Level Select asks the model for a `56×16` `LevelDef` JSON, validates it with `validateLevel()` and `checkPlayability()`, retries once if malformed, and registers it dynamically via `registerLevel()`.
-3. **Guaranteed Offline Fallback:** With no `.env.local` or with the AI server switched off, `ORACLE` uses curated stage dialogue/hints and `generateAiSector()` falls back in `<1ms` to `buildProceduralSector()` — deterministic, zero-error, and playable end-to-end with zero stalls or crashes.
+3. **Guaranteed Offline Fallback:** With no `.env.local` or with the AI server switched off, `ORACLE` uses curated stage dialogue/hints and `generateAiSector()` falls back instantly to `buildProceduralSector()` — deterministic, zero-error, and playable end-to-end with zero stalls or crashes.
+
+### Enabling live AI (optional)
+
+1. Copy `.env.example` to `.env.local` (it is gitignored, never commit it).
+2. Start a local [FreeLLMAPI](https://freellmapi.co) gateway on `http://localhost:3001`, or set `FREELLMAPI_URL` to any OpenAI-compatible server. Put a key in `VITE_AI_API_KEY` only if your gateway needs one.
+3. Run `npm run dev`. The Vite dev server proxies `/llm/v1` to the gateway, so the browser never hits CORS.
+
+The HUD shows **ORACLE live** when a model answered and **ORACLE offline** when the fallback is in use. Stop the gateway at any time: gameplay continues on the offline content without stalls.
 
 ---
 
@@ -104,5 +114,7 @@ On Windows PowerShell, use `npm.cmd` if script execution is restricted:
 ```powershell
 npm.cmd run check
 ```
+
+Every push to `main` runs `npm run check` in GitHub Actions and, when it passes, deploys the build to GitHub Pages (`.github/workflows/deploy.yml`).
 
 `npm run check` verifies the `Decodify` naming rule, scans `src/` for hardcoded keys, validates all 5 levels (`npm run validate`), type-checks (`tsc --noEmit`), runs all Vitest unit tests (`npm test`), and builds the static production bundle into `dist/` (`npm run build`).
