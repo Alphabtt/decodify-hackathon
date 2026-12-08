@@ -1,0 +1,153 @@
+:root {
+  color-scheme: dark;
+  --ink: #080f1e;
+  --panel: #0e1a2d;
+  --line: #557691;
+  --text: #eff8ff;
+  --mint: #7ef2d0;
+  --gold: #ffd166;
+  --rose: #ff8ba5;
+  font-family: 'Trebuchet MS', system-ui, sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--ink);
+}
+
+#game {
+  position: fixed;
+  inset: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+    env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  background: radial-gradient(ellipse at center, #15243b, var(--ink) 78%);
+}
+
+#game canvas {
+  display: block;
+  image-rendering: pixelated;
+  touch-action: none;
+}
+
+#boot-error {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  padding: 2rem;
+  background: var(--ink);
+  color: var(--rose);
+}
+
+#boot-error[hidden],
+.touch-controls[hidden] {
+  display: none;
+}
+
+.touch-controls {
+  position: absolute;
+  inset: auto clamp(12px, 3vw, 30px) clamp(12px, 4vh, 32px);
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  pointer-events: none;
+  user-select: none;
+}
+
+.touch-move {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(54px, 1fr));
+  gap: 8px;
+}
+
+.touch-move [data-action='down'] {
+  grid-column: span 2;
+  justify-self: center;
+}
+
+.touch-move [data-action='left'] {
+  grid-row: 2;
+}
+
+.touch-move [data-action='right'] {
+  grid-row: 2;
+  grid-column: 2;
+}
+
+.touch-act,
+.touch-tools {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+}
+
+.touch-tools {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 52px);
+  right: calc(env(safe-area-inset-right, 0px) + 12px);
+  flex-direction: column;
+}
+
+.touch-controls button {
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  min-width: 54px;
+  min-height: 48px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font:
+    700 0.875rem/1 'Trebuchet MS',
+    system-ui,
+    sans-serif;
+}
+
+.touch-controls [data-action='jump'] {
+  min-width: 68px;
+  min-height: 60px;
+  border-color: var(--mint);
+  color: var(--mint);
+}
+
+.touch-controls [data-action='dash'] {
+  color: #9defff;
+}
+
+.touch-controls button.is-held,
+.touch-controls button:active {
+  background: var(--mint);
+  color: var(--ink);
+}
+
+.touch-controls button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (orientation: portrait) {
+  .touch-controls {
+    bottom: clamp(16px, 7vh, 66px);
+  }
+
+  .touch-controls button {
+    min-height: 54px;
+  }
+
+  .touch-tools {
+    position: absolute;
+    top: auto;
+    right: auto;
+    left: 0;
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    bottom: calc(100% + 16px);
+  }
+}
